@@ -1,0 +1,11 @@
+import { Injectable, NgZone } from '@angular/core';
+
+/** True below Tailwind's `md` breakpoint (768px). Components read `mobile.isMobile` to choose popover (desktop) vs bottom sheet (phone). */
+@Injectable({ providedIn: 'root' })
+export class MobileService {
+  private readonly mq = window.matchMedia('(max-width: 767.98px)');
+  isMobile = this.mq.matches;
+  constructor(zone: NgZone) {
+    this.mq.addEventListener('change', (e) => zone.run(() => (this.isMobile = e.matches)));
+  }
+}

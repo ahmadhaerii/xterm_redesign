@@ -1,0 +1,7 @@
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* component classes (.btn .input .card .seg .step .chip .dialog ...) */
+@import './styles/components.css';
