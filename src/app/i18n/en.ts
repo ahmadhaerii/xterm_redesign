@@ -75,5 +75,12 @@ export const EN = {
   'eot.docsOk': 'DOCS OK', 'eot.noDocs': 'No DOCS', 'eot.ssrN': '{n} SSR', 'eot.noSsr': 'No SSR', 'eot.showPax': 'Show passenger details', 'eot.noSsrPax': 'No SSR for this passenger.', 'eot.seg1': 'Flight segments',
   'eot.draft': 'Draft', 'eot.pnrWait': 'Your PNR appears here after Store PNR', 'eot.ticketing': 'Ticket issue requested', 'eot.new': 'New reservation',
   'eot.timeLeft': '{h}h {m}m left', 'eot.expired': 'Expired', 'eot.expandAll': 'Expand all', 'eot.collapseAll': 'Collapse all', 'eot.moreSeg': '+{n} more segment(s) below', 'eot.itinerary': 'Itinerary',
+  'rec.title': 'PNR record', 'rec.draft': 'Draft', 'rec.live': 'Stored', 'rec.empty': 'Nothing yet. Search a flight to start the record.', 'rec.lines': '{n} lines',
+  'theme.light': 'Light', 'theme.dark': 'Dark', 'theme.palette': 'Colour theme',
+  'hero.tagline': 'Fast. Reliable. Professional.', 'brand.sub': 'Airline Reservation System', 'nav.settings': 'Settings', 'nav.collapse': 'Collapse',
+  'seg.info': 'Flight Information', 'seg.return': 'Return date (optional)', 'seg.cabin': 'Cabin class', 'seg.cabinAll': 'All', 'seg.cabinEco': 'Economy', 'seg.cabinBiz': 'Business',
+  'seg.templates': 'Quick routes', 'seg.advanced': 'Advanced options', 'seg.defRes': 'Default res status', 'seg.retLeg': 'Now choose the return flight: {r}', 'seg.errReturn': 'Return date must be on or after the departure date.',
+  'tip.shortcuts': 'You can use keyboard shortcuts for a faster experience.', 'tip.press': 'Press', 'tip.forHelp': 'for help.',
+  'sc.title': 'Keyboard shortcuts', 'sc.enter': 'Next field / submit', 'sc.steps': 'Switch step', 'sc.search': 'Focus search', 'sc.ssr': 'Add SSR from the message box', 'sc.help': 'This help', 'sc.esc': 'Close menus and dialogs',
 } as const;
 export type I18nKey = keyof typeof EN;

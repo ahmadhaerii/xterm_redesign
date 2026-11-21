@@ -38,6 +38,7 @@ export const routes: Routes = [
       { path: 'fare', component: FareComponent },                               // S8
       { path: 'terminal', ...page('nav.terminal') },
       { path: 'import-excel', ...page('nav.importExcel') },
+      { path: 'settings', ...page('nav.settings') },
     ],
   },
   { path: '**', redirectTo: '' },

@@ -59,7 +59,7 @@ const TABS: FareCmd[] = ['FSP', 'FSD', 'FSH', 'FSC'];
   </form>
 
   <section aria-live="polite" class="flex flex-col gap-2">
-    <ng-container *ngIf="loading"><div *ngFor="let _ of [1,2,3]" class="card h-16 animate-pulse !bg-brand-50"></div></ng-container>
+    <ng-container *ngIf="loading"><div *ngFor="let _ of [1,2,3]" class="card h-16 skeleton"></div></ng-container>
     <ng-container *ngIf="!loading && searched">
       <div *ngIf="!rows.length" class="card text-center text-ink-500 py-8">{{ 'fare.none' | t }}</div>
       <article *ngFor="let r of rows; let i = index" class="card !p-3 sm:!p-4 grid gap-x-4 gap-y-1 grid-cols-[auto_1fr_auto] sm:grid-cols-[56px_1.2fr_1fr_1fr_auto] items-center" [class.ring-2]="i === 0 && cmd !== 'FSH'" [class.ring-accent-500]="i === 0 && cmd !== 'FSH'">

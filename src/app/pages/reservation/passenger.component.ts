@@ -92,7 +92,9 @@ export class PassengerComponent implements OnInit {
   ngOnInit(): void {
     const s = this.store.value;
     const n = s.passengerCount;
-    this.rows = Array.from({ length: n }, (_, i) => ({ ...(s.passengers[i] ?? { last: '', first: '', title: 'MR', ageType: 'Adult' as Age }) }));
+    const mix = s.paxMix ?? { adult: n, child: 0, infant: 0 };
+    const ageAt = (i: number): Age => (i < mix.adult ? 'Adult' : i < mix.adult + mix.child ? 'Child' : 'Infant');
+    this.rows = Array.from({ length: n }, (_, i) => ({ ...(s.passengers[i] ?? { last: '', first: '', title: DEFAULT_TITLE[ageAt(i)], ageType: ageAt(i) }) }));
     if (this.rows.length && !this.mobile.isMobile) setTimeout(() => this.fields()[0]?.focus());
   }
 

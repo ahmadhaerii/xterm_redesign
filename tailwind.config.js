@@ -8,7 +8,8 @@ module.exports = {
     extend: {
       colors: {
         brand: { ...scale('brand', [50, 100, 200, 400, 500, 600, 700, 800, 900]), ink: v('brand-ink'), link: v('brand-link') },
-        accent: scale('accent', [100, 500, 600]),
+        accent: { ...scale('accent', [100, 500, 600]), amber: v('amber') },
+        violet: scale('violet', [500, 600]),
         ink: scale('ink', [100, 200, 300, 500, 700, 900]),
         ok: { 100: v('ok-100'), 600: v('ok-600') },
         err: { 100: v('err-100'), 600: v('err-600') },
@@ -16,8 +17,8 @@ module.exports = {
         surface: { DEFAULT: v('surface'), 2: v('surface-2') },
         page: v('bg'),
       },
-      fontFamily: { sans: ['Vazirmatn', 'system-ui', 'sans-serif'] },
-      borderRadius: { sm: '8px', md: '12px', lg: '16px', xl: '22px' },
+      fontFamily: { sans: ['Geist', 'Vazirmatn', 'system-ui', 'sans-serif'], mono: ['Geist Mono', 'ui-monospace', 'monospace'] },
+      borderRadius: { sm: 'var(--r-sm)', md: 'var(--r-md)', lg: 'var(--r-lg)', xl: 'var(--r-xl)' },
       boxShadow: { card: 'var(--shadow-1)', float: 'var(--shadow-2)' },
     },
   },

@@ -77,4 +77,11 @@ export const FA: Record<I18nKey, string> = {
   'eot.docsOk': 'DOCS تکمیل', 'eot.noDocs': 'بدون DOCS', 'eot.ssrN': '{n} SSR', 'eot.noSsr': 'بدون SSR', 'eot.showPax': 'نمایش جزئیات مسافر', 'eot.noSsrPax': 'برای این مسافر SSR ثبت نشده.', 'eot.seg1': 'سگمنت‌های پرواز',
   'eot.draft': 'پیش‌نویس', 'eot.pnrWait': 'کد PNR بعد از «ذخیره PNR» اینجا نمایش داده می‌شود', 'eot.ticketing': 'صدور بلیط درخواست شد', 'eot.new': 'رزرو جدید',
   'eot.timeLeft': '{h} ساعت و {m} دقیقه مانده', 'eot.expired': 'منقضی شده', 'eot.expandAll': 'باز کردن همه', 'eot.collapseAll': 'بستن همه', 'eot.moreSeg': '{n} سگمنت دیگر در پایین', 'eot.itinerary': 'مسیر سفر',
+  'rec.title': 'رکورد PNR', 'rec.draft': 'پیش‌نویس', 'rec.live': 'ذخیره‌شده', 'rec.empty': 'هنوز چیزی ثبت نشده. برای شروع یک پرواز جستجو کنید.', 'rec.lines': '{n} خط',
+  'theme.light': 'روشن', 'theme.dark': 'تیره', 'theme.palette': 'تم رنگی',
+  'hero.tagline': 'سریع. قابل‌اعتماد. حرفه‌ای.', 'brand.sub': 'سامانه رزرو بلیت هواپیما', 'nav.settings': 'تنظیمات', 'nav.collapse': 'جمع کردن',
+  'seg.info': 'اطلاعات پرواز', 'seg.return': 'تاریخ برگشت (اختیاری)', 'seg.cabin': 'کلاس کابین', 'seg.cabinAll': 'همه', 'seg.cabinEco': 'اکونومی', 'seg.cabinBiz': 'بیزنس',
+  'seg.templates': 'مسیرهای پرکاربرد', 'seg.advanced': 'گزینه‌های بیشتر', 'seg.defRes': 'وضعیت رزرو پیش‌فرض', 'seg.retLeg': 'حالا پرواز برگشت را انتخاب کنید: {r}', 'seg.errReturn': 'تاریخ برگشت باید همان روز یا بعد از رفت باشد.',
+  'tip.shortcuts': 'برای سرعت بیشتر از میان‌برهای صفحه‌کلید استفاده کنید.', 'tip.press': 'کلید', 'tip.forHelp': 'را برای راهنما بزنید.',
+  'sc.title': 'میان‌برهای صفحه‌کلید', 'sc.enter': 'فیلد بعدی / ثبت', 'sc.steps': 'تغییر مرحله', 'sc.search': 'رفتن به جستجو', 'sc.ssr': 'افزودن SSR از کادر پیام', 'sc.help': 'این راهنما', 'sc.esc': 'بستن منوها و پنجره‌ها',
 };

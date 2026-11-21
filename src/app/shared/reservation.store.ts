@@ -8,6 +8,8 @@ export interface SegmentItem { departure: string; arrival: string; route: string
 
 export interface ReservationState {
   passengerCount: number;
+  /** adults / children / infants chosen on the Segment page (preselects the age type on each passenger card) */
+  paxMix?: { adult: number; child: number; infant: number };
   passengers: PassengerItem[];
   segments: SegmentItem[];
   timeLimit?: string;

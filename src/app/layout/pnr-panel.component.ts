@@ -10,12 +10,12 @@ import { TranslatePipe } from '../i18n/translate.pipe';
   imports: [NgIf, NgFor, AsyncPipe, IconComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-  <section class="card !p-3 flex flex-col gap-3 relative overflow-hidden" *ngIf="store.state$ | async as s" aria-label="PNR">
+  <section class="card panel-glow pnr !p-4 flex flex-col gap-4" *ngIf="store.state$ | async as s" aria-label="PNR">
     <!-- tabs -->
     <div class="flex items-center gap-1 text-sm font-bold" role="tablist">
       <button *ngFor="let t of tabs; let i = index" role="tab" [attr.aria-selected]="i === 0"
-        class="h-8 px-3 rounded-full" [class]="i === 0 ? 'bg-accent-100 text-accent-600' : 'text-brand-link hover:bg-brand-50'">{{ t }}</button>
-      <button *ngIf="!embedded" class="ms-auto h-8 w-8 grid place-items-center rounded-full hover:bg-brand-50 xl:hidden" (click)="close.emit()" [attr.aria-label]="'pnr.close' | t"><app-icon name="x" /></button>
+        class="h-9 px-3 rounded-full" [class]="i === 0 ? 'bg-accent-100 text-accent-600' : 'text-brand-link hover:bg-brand-50'">{{ t }}</button>
+      <button class="ms-auto h-9 w-9 grid place-items-center rounded-full hover:bg-brand-50 xl:hidden" (click)="close.emit()" [attr.aria-label]="'pnr.close' | t"><app-icon name="x" /></button>
     </div>
 
     <!-- retrieve -->
@@ -24,7 +24,7 @@ import { TranslatePipe } from '../i18n/translate.pipe';
         <label for="pnr-q" class="!text-accent-600">PNR</label>
         <div class="input"><input id="pnr-q" [placeholder]="'pnr.enter' | t" autocomplete="off" maxlength="8" class="uppercase tracking-widest placeholder:normal-case placeholder:tracking-normal" /></div>
       </div>
-      <button class="btn btn--primary !px-0 w-10" [attr.aria-label]="'pnr.retrieveAria' | t"><app-icon name="search" /></button>
+      <button class="btn btn--primary !px-0 w-12" [attr.aria-label]="'pnr.retrieveAria' | t"><app-icon name="search" /></button>
     </form>
     <button type="button" class="self-start -mt-2 text-xs font-semibold text-brand-link hover:underline">{{ 'pnr.recent' | t }}</button>
 
@@ -71,15 +71,16 @@ import { TranslatePipe } from '../i18n/translate.pipe';
       <button class="btn btn--ghost !justify-start"><app-icon name="refresh-cw" /> {{ 'pnr.retrieve' | t }}</button>
       <button class="btn btn--ghost !justify-start"><app-icon name="history" /> {{ 'pnr.history' | t }}</button>
     </div>
-
-    <!-- decorative skyline: multiply keeps it transparent on any card colour (light & dark) -->
-    <img src="assets/img/tehran-skyline.webp" alt="" aria-hidden="true" width="718" height="418"
-         class="pointer-events-none -mx-3 -mb-3 mt-1 w-[calc(100%+1.5rem)] max-w-none select-none"
-         style="mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)" />
+    <div class="pnr__sky" aria-hidden="true"></div>
   </section>`,
+  styles: [`
+    .pnr{position:relative;overflow:hidden;padding-bottom:0!important}
+    .pnr__sky{height:96px;margin:4px -16px 0;background:url(../../assets/img/sky-day.webp) center bottom/cover no-repeat;filter:var(--art-filter);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
+    :host-context(html[data-theme="dark"]) .pnr__sky{background-image:url(../../assets/img/sky-night.webp)}
+  `],
 })
 export class PnrPanelComponent {
-  @Input() embedded = false;   // inside a bottom sheet: the sheet already has its own header/close
+  @Input() embedded = false;
   @Output() close = new EventEmitter<void>();
   tabs = ['RT', 'ETR', 'FQT', 'RO'];
   constructor(public store: ReservationStore) {}

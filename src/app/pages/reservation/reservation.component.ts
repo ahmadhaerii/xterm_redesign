@@ -21,19 +21,28 @@ const STEPS = [
   imports: [NgIf, NgFor, AsyncPipe, RouterOutlet, RouterLink, RouterLinkActive, IconComponent, TranslatePipe],
   template: `
 <div class="flex flex-col gap-4" *ngIf="store.state$ | async as state">
-  <nav class="steps" [attr.aria-label]="'step.nav' | t">
-    <a *ngFor="let s of steps; let i = index" class="step" [routerLink]="s.link" routerLinkActive #rla="routerLinkActive"
-       [attr.aria-current]="rla.isActive ? 'step' : null" [attr.data-done]="isDone(s.key, state)" [title]="'Alt+' + (i + 1)">
-      <app-icon [name]="s.icon" [size]="18" />{{ s.label | t }}
-    </a>
+  <section class="hero2" aria-labelledby="page-title">
+    <div class="hero2__img" aria-hidden="true"></div>
+    <div><h1 id="page-title" class="hero2__title">{{ 'nav.makeReservation' | t }}</h1><p class="hero2__sub">{{ 'hero.tagline' | t }}</p></div>
+  </section>
+  <nav class="steps card !p-0 !px-5 !py-3.5" [attr.aria-label]="'step.nav' | t">
+    <ng-container *ngFor="let s of steps; let i = index; let last = last">
+      <a class="step" [routerLink]="s.link" routerLinkActive #rla="routerLinkActive"
+         [attr.aria-current]="rla.isActive ? 'step' : null" [attr.data-done]="isDone(s.key, state)" [title]="'Alt+' + (i + 1)">
+        <span class="step__dot"><app-icon [name]="s.icon" [size]="19" /></span><span class="step__label">{{ s.label | t }}</span>
+      </a>
+      <i *ngIf="!last" class="step__line" [class.is-done]="isDone(s.key, state)" aria-hidden="true"></i>
+    </ng-container>
   </nav>
   <router-outlet />
+  <div class="card tipbar"><span class="tipbar__i"><app-icon name="info" [size]="17" /></span><span>{{ 'tip.shortcuts' | t }} {{ 'tip.press' | t }} <kbd class="kbd">?</kbd> {{ 'tip.forHelp' | t }}</span></div>
 </div>`,
 })
 export class ReservationComponent {
   steps = STEPS;
   constructor(public store: ReservationStore, private router: Router) {}
 
+  doneCount(s: ReservationState): number { return STEPS.filter((x) => this.isDone(x.key, s)).length; }
   isDone(key: string, s: ReservationState): boolean {
     switch (key) {
       case 'segment': return s.segments.length > 0;

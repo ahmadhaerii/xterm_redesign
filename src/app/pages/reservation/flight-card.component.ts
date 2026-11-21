@@ -5,6 +5,7 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
 import { SelectFieldComponent, SelectOption } from '../../shared/select-field.component';
 import { Flight, FlightClass, RES_STATUSES, arrivalDate, durationMin } from './flight.service';
 
+const BIZ = ['J', 'C', 'D', 'Z', 'I'];
 export interface PickEvent { flight: Flight; cls: FlightClass; resStatus: string; }
 
 @Component({
@@ -55,7 +56,7 @@ export interface PickEvent { flight: Flight; cls: FlightClass; resStatus: string
           <b class="ms-auto text-sm sm:text-base whitespace-nowrap" dir="ltr">{{ c.price | number }} <small class="text-ink-500 font-semibold">{{ 'seg.currency' | t }}</small></b>
         </button>
         <div class="flex items-center justify-between gap-2 text-xs text-ink-500"><span>{{ 'seg.resStatus' | t }}</span>
-          <app-select variant="pill" [title]="'seg.resStatus' | t" [options]="statusOptions" [value]="res[c.code] || statuses[0]" (valueChange)="res[c.code] = $event" />
+          <app-select variant="pill" [title]="'seg.resStatus' | t" [options]="statusOptions" [value]="res[c.code] || defaultRes" (valueChange)="res[c.code] = $event" />
         </div>
       </div>
     </div>
@@ -74,6 +75,8 @@ export interface PickEvent { flight: Flight; cls: FlightClass; resStatus: string
 })
 export class FlightCardComponent {
   @Input({ required: true }) flight!: Flight;
+  @Input() cabin: 'all' | 'eco' | 'biz' = 'all';
+  @Input() defaultRes = RES_STATUSES[0];
   @Output() pick = new EventEmitter<PickEvent>();
   expanded = true; showClosed = false;
   statuses = RES_STATUSES;
@@ -83,8 +86,9 @@ export class FlightCardComponent {
   get hours(): number { return Math.floor(durationMin(this.flight.depTime, this.flight.arrTime) / 60); }
   get mins(): number { return durationMin(this.flight.depTime, this.flight.arrTime) % 60; }
   get arrDate(): string { return arrivalDate(this.flight); }
-  get openClasses(): FlightClass[] { return this.flight.classes.filter((c) => c.status === 'available'); }
-  get closedClasses(): FlightClass[] { return this.flight.classes.filter((c) => c.status !== 'available'); }
-  get availCount(): number { return this.flight.classes.filter((c) => c.status === 'available').length; }
-  choose(c: FlightClass): void { this.pick.emit({ flight: this.flight, cls: c, resStatus: this.res[c.code] || this.statuses[0] }); }
+  private inCabin(c: FlightClass): boolean { return this.cabin === 'all' || (this.cabin === 'biz') === BIZ.includes(c.code); }
+  get openClasses(): FlightClass[] { return this.flight.classes.filter((c) => c.status === 'available' && this.inCabin(c)); }
+  get closedClasses(): FlightClass[] { return this.flight.classes.filter((c) => c.status !== 'available' && this.inCabin(c)); }
+  get availCount(): number { return this.openClasses.length; }
+  choose(c: FlightClass): void { this.pick.emit({ flight: this.flight, cls: c, resStatus: this.res[c.code] || this.defaultRes }); }
 }
