@@ -2,6 +2,7 @@ import { Component, HostListener } from '@angular/core';
 import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { IconComponent } from '../../shared/icon.component';
+import { PageHeroComponent } from '../../shared/page-hero.component';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 import { ReservationState, ReservationStore } from '../../shared/reservation.store';
 
@@ -18,13 +19,10 @@ const STEPS = [
 @Component({
   selector: 'app-reservation',
   standalone: true,
-  imports: [NgIf, NgFor, AsyncPipe, RouterOutlet, RouterLink, RouterLinkActive, IconComponent, TranslatePipe],
+  imports: [NgIf, NgFor, AsyncPipe, RouterOutlet, RouterLink, RouterLinkActive, IconComponent, TranslatePipe, PageHeroComponent],
   template: `
 <div class="flex flex-col gap-4" *ngIf="store.state$ | async as state">
-  <section class="hero2" aria-labelledby="page-title">
-    <div class="hero2__img" aria-hidden="true"></div>
-    <div><h1 id="page-title" class="hero2__title">{{ 'nav.makeReservation' | t }}</h1><p class="hero2__sub">{{ 'hero.tagline' | t }}</p></div>
-  </section>
+  <app-page-hero title="nav.makeReservation" />
   <nav class="steps card !p-0 !px-5 !py-3.5" [attr.aria-label]="'step.nav' | t">
     <ng-container *ngFor="let s of steps; let i = index; let last = last">
       <a class="step" [routerLink]="s.link" routerLinkActive #rla="routerLinkActive"

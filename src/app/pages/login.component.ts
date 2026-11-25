@@ -18,22 +18,12 @@ import { ThemeSwitchComponent } from '../shared/theme-switch.component';
   <div class="absolute top-4 end-4 z-10 flex gap-2"><app-theme-switch /><app-lang-switch /></div>
 
   <!-- Brand panel (desktop only) -->
-  <section class="hidden lg:flex relative overflow-hidden flex-col justify-between p-10 text-white bg-gradient-to-br from-brand-800 to-brand-900" aria-hidden="true">
+  <section class="hidden lg:flex relative overflow-hidden flex-col justify-between p-10 text-white login-art" aria-hidden="true">
     <div class="flex items-center gap-3 text-xl font-extrabold"><app-icon name="plane" [size]="28" /> Nira X-Term</div>
     <div class="relative z-10 max-w-md">
       <h2 class="text-3xl font-extrabold leading-tight">{{ 'login.hero1' | t }}<br/>{{ 'login.hero2' | t }}</h2>
       <p class="mt-4 text-white/75 text-lg">{{ 'login.heroSub' | t }}</p>
     </div>
-    <!-- soft clouds + plane -->
-    <svg class="absolute -end-16 bottom-0 w-[640px] max-w-none" viewBox="0 0 560 460" fill="none">
-      <ellipse cx="140" cy="430" rx="250" ry="80" fill="#fff" fill-opacity=".09"/>
-      <ellipse cx="430" cy="440" rx="230" ry="90" fill="#fff" fill-opacity=".07"/>
-      <ellipse cx="290" cy="470" rx="300" ry="70" fill="#fff" fill-opacity=".11"/>
-      <path d="M40 330 C 140 330, 200 250, 300 215" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-      <g transform="translate(250 60) rotate(-22) scale(10)" stroke="#fff" stroke-width=".6" stroke-linejoin="round" fill="#fff" fill-opacity=".95">
-        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
-      </g>
-    </svg>
   </section>
 
   <!-- Form -->

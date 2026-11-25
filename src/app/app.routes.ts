@@ -8,7 +8,9 @@ import { ContactComponent } from './pages/reservation/contact.component';
 import { TimeLimitComponent } from './pages/reservation/time-limit.component';
 import { SsrComponent } from './pages/reservation/ssr.component';
 import { EotComponent } from './pages/reservation/eot.component';
+import { TicketingComponent } from './pages/ticketing/ticketing.component';
 import { FareComponent } from './pages/fare/fare.component';
+import { ControlComponent } from './pages/control/control.component';
 import { SegmentComponent } from './pages/reservation/segment.component';
 
 const page = (title: string) => ({ component: PlaceholderComponent, data: { title } });
@@ -33,8 +35,8 @@ export const routes: Routes = [
           { path: 'eot', component: EotComponent },                                  // S7
         ],
       },
-      { path: 'reservation/control', ...page('nav.reservationControl') },
-      { path: 'ticketing', ...page('nav.ticketing') },
+      { path: 'reservation/control', component: ControlComponent },
+      { path: 'ticketing', component: TicketingComponent },
       { path: 'fare', component: FareComponent },                               // S8
       { path: 'terminal', ...page('nav.terminal') },
       { path: 'import-excel', ...page('nav.importExcel') },

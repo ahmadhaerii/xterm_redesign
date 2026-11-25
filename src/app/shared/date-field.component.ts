@@ -43,12 +43,23 @@ interface Cell { d: number; iso: string; g: C.YMD; today: boolean; selected: boo
       </ng-container>
     </div>
 
-    <div class="flex items-center justify-between mb-2">
-      <button type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-brand-50" (click)="shift(-1)" [attr.aria-label]="'date.prev' | t"><app-icon name="chevron-left" /></button>
-      <div class="font-bold" aria-live="polite">{{ monthLabel }} <span dir="ltr">{{ vy }}</span></div>
-      <button type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-brand-50" (click)="shift(1)" [attr.aria-label]="'date.next' | t"><app-icon name="chevron-right" /></button>
+    <div class="flex items-center justify-between gap-1 mb-2">
+      <button type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-brand-50 shrink-0" (click)="shift(-1)" [attr.aria-label]="'date.prev' | t"><app-icon name="chevron-left" /></button>
+      <div class="flex items-center gap-1 min-w-0" aria-live="polite">
+        <button type="button" class="hdr" [class.is-on]="pane === 'months'" [attr.aria-expanded]="pane === 'months'" [attr.aria-label]="'date.pickMonth' | t" (click)="setPane('months')">{{ monthLabel }}<app-icon name="chevron-down" [size]="14" /></button>
+        <button type="button" class="hdr" [class.is-on]="pane === 'years'" [attr.aria-expanded]="pane === 'years'" [attr.aria-label]="'date.pickYear' | t" (click)="setPane('years')"><span dir="ltr">{{ vy }}</span><app-icon name="chevron-down" [size]="14" /></button>
+      </div>
+      <button type="button" class="w-9 h-9 grid place-items-center rounded-full hover:bg-brand-50 shrink-0" (click)="shift(1)" [attr.aria-label]="'date.next' | t"><app-icon name="chevron-right" /></button>
     </div>
 
+    <div *ngIf="pane === 'months'" class="grid grid-cols-3 gap-2" role="listbox" [attr.aria-label]="'date.pickMonth' | t">
+      <button *ngFor="let m of monthItems" type="button" role="option" class="pick" [disabled]="m.disabled" [attr.aria-selected]="m.n === vm" (click)="pickMonth(m.n)">{{ m.label }}</button>
+    </div>
+    <div *ngIf="pane === 'years'" class="grid grid-cols-3 gap-2" role="listbox" [attr.aria-label]="'date.pickYear' | t">
+      <button *ngFor="let y of yearItems" type="button" role="option" class="pick" dir="ltr" [disabled]="y.disabled" [attr.aria-selected]="y.n === vy" [attr.data-cur]="y.cur" (click)="pickYear(y.n)">{{ y.n }}</button>
+    </div>
+
+    <ng-container *ngIf="pane === 'days'">
     <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-ink-500 mb-1" aria-hidden="true">
       <span *ngFor="let w of weekNames">{{ w }}</span>
     </div>
@@ -61,6 +72,7 @@ interface Cell { d: number; iso: string; g: C.YMD; today: boolean; selected: boo
               [class]="c.selected ? 'bg-brand-600 text-white' : c.today ? 'ring-1 ring-inset ring-brand-500 text-brand-link hover:bg-brand-50' : 'hover:bg-brand-50'">{{ c.d }}</button>
     </div>
 
+    </ng-container>
     <div class="flex justify-between mt-3">
       <button type="button" class="btn btn--soft !min-h-[40px]" (click)="goToday()">{{ 'date.today' | t }}</button>
     </div>
@@ -74,6 +86,16 @@ interface Cell { d: number; iso: string; g: C.YMD; today: boolean; selected: boo
     <ng-container *ngIf="isOpen && mobile.isMobile"><ng-container *ngTemplateOutlet="cal" /></ng-container>
   </app-sheet>
 </div>`,
+  styles: [`
+    .hdr{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:var(--r-md);border:0;background:transparent;font:800 14px var(--font);color:var(--ink-900);cursor:pointer;transition:background var(--t)}
+    .hdr:hover,.hdr.is-on{background:var(--brand-100);color:var(--brand-ink)} .hdr svg{opacity:.7;transition:transform var(--t)} .hdr.is-on svg{transform:rotate(180deg)}
+    .pick{min-height:44px;border-radius:var(--r-md);border:1.5px solid var(--ink-100);background:var(--surface);color:var(--ink-900);font:700 14px var(--font);cursor:pointer;transition:all var(--t)}
+    .pick:hover{border-color:var(--brand-400);background:var(--brand-50)}
+    .pick[aria-selected="true"]{background:var(--primary-grad);border-color:transparent;color:#fff;box-shadow:var(--primary-glow)}
+    .pick[data-cur="true"]:not([aria-selected="true"]){border-color:var(--brand-500);color:var(--brand-ink)}
+    .pick:disabled{opacity:.3;pointer-events:none}
+    .hdr:focus-visible,.pick:focus-visible{outline:0;box-shadow:var(--shadow-focus)}
+  `],
 })
 export class DateFieldComponent implements ControlValueAccessor, OnDestroy {
   @Input() label = '';
@@ -87,6 +109,9 @@ export class DateFieldComponent implements ControlValueAccessor, OnDestroy {
   value: C.YMD | null = null;
   text = ''; invalid = false; disabled = false; isOpen = false;
   vy = 0; vm = 0; focusIso = '';
+  pane: 'days' | 'months' | 'years' = 'days'; yStart = 0;
+  monthItems: { n: number; label: string; disabled: boolean }[] = [];
+  yearItems: { n: number; disabled: boolean; cur: boolean }[] = [];
   cells: Cell[] = []; lead: number[] = []; weekNames: string[] = []; monthLabel = '';
 
   private onChange: (v: string | null) => void = () => {};
@@ -154,14 +179,41 @@ export class DateFieldComponent implements ControlValueAccessor, OnDestroy {
     if (this.disabled) return;
     this.commitText();
     const base = this.value ?? C.today();
-    this.setView(base); this.focusIso = C.toISO(base); this.isOpen = true; this.build(); this.focusCell();
+    this.setView(base); this.pane = 'days'; this.focusIso = C.toISO(base); this.isOpen = true; this.build(); this.focusCell();
   }
   close(): void { if (!this.isOpen) return; this.isOpen = false; this.host.nativeElement.querySelector('input')?.focus(); }
-  @HostListener('document:click', ['$event']) outside(e: Event): void { if (this.isOpen && !this.host.nativeElement.contains(e.target as Node)) this.isOpen = false; }
-  @HostListener('keydown.escape') esc(): void { this.close(); }
+  @HostListener('document:click', ['$event']) outside(e: Event): void { if (this.isOpen && !e.composedPath().includes(this.host.nativeElement)) this.isOpen = false; }  // composedPath: the clicked button may already be gone from the DOM (pane switch)
+  @HostListener('keydown.escape', ['$event']) esc(e: Event): void { if (this.isOpen && this.pane !== 'days') { e.stopPropagation(); this.pane = 'days'; return; } this.close(); }
 
   setMode(m: C.CalMode): void { this.pref.set(m); }
-  shift(n: number): void { this.moveView(n); this.build(); }
+  shift(n: number): void {
+    if (this.pane === 'years') { this.yStart += 12 * n; this.buildYears(); return; }
+    if (this.pane === 'months') { this.vy += n; this.buildMonths(); return; }
+    this.moveView(n); this.build();
+  }
+  /** header month/year buttons open a picker grid; clicking the open one again goes back to the days */
+  setPane(p: 'months' | 'years'): void {
+    this.pane = this.pane === p ? 'days' : p;
+    if (this.pane === 'months') this.buildMonths(); else if (this.pane === 'years') { this.yStart = this.vy - 5; this.buildYears(); }
+    this.cdr.markForCheck();
+  }
+  pickMonth(m: number): void { this.vm = m; this.pane = 'days'; this.build(); }
+  pickYear(y: number): void { this.vy = y; this.pane = 'days'; this.build(); }
+  private len(y: number, m: number): number { return this.mode === 'jalali' ? C.jMonthLength(y, m) : C.gMonthLength(y, m); }
+  /** true when no day of y/m (m = 0: the whole year) is selectable */
+  private blocked(y: number, m: number): boolean {
+    const a = C.toGregorian({ y, m: m || 1, d: 1 }, this.mode), b = C.toGregorian({ y, m: m || 12, d: this.len(y, m || 12) }, this.mode);
+    const lo = this.min ? C.fromISO(this.min) : null, hi = this.max ? C.fromISO(this.max) : null;
+    return !!(a && b && ((lo && C.cmp(b, lo) < 0) || (hi && C.cmp(a, hi) > 0)));
+  }
+  private buildMonths(): void {
+    const lang = this.i18n.lang;
+    this.monthItems = Array.from({ length: 12 }, (_, i) => ({ n: i + 1, label: C.monthName(this.vy, i + 1, this.mode, lang), disabled: this.blocked(this.vy, i + 1) }));
+  }
+  private buildYears(): void {
+    const cur = C.view(C.today(), this.mode).y;
+    this.yearItems = Array.from({ length: 12 }, (_, i) => { const n = this.yStart + i; return { n, disabled: this.blocked(n, 0), cur: n === cur }; });
+  }
   goToday(): void { this.pick(this.cellFor(C.today())); }
   pick(c: Cell): void {
     if (c.disabled) return;

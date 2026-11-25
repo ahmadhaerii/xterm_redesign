@@ -25,7 +25,7 @@ interface Row { label: string; value: string; valueKey?: string; }
 <div *ngIf="store.state$ | async as s" class="flex flex-col gap-4 max-w-3xl mx-auto pb-2">
 
   <!-- Boarding-pass hero: always visible; the stub comes alive once the PNR exists -->
-  <section class="relative rounded-2xl overflow-hidden text-white shadow-float" style="background:linear-gradient(135deg,#0b3d91 0%,#1565d8 70%,#2f80ed 100%)" [attr.aria-live]="s.pnr ? 'polite' : null">
+  <section class="relative rounded-2xl overflow-hidden text-white shadow-float" style="background:linear-gradient(135deg,var(--hero-a) 0%,var(--brand-600) 100%)" [attr.aria-live]="s.pnr ? 'polite' : null">
     <div class="grid md:grid-cols-[1fr_auto]">
       <div class="p-4 sm:p-6 flex flex-col gap-4">
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
