@@ -7,6 +7,7 @@ import { IconComponent } from '../../shared/icon.component';
 import { AirportFieldComponent } from '../../shared/airport-field.component';
 import { DateFieldComponent } from '../../shared/date-field.component';
 import * as C from '../../shared/calendar';
+import { SelectFieldComponent, SelectOption } from '../../shared/select-field.component';
 import { CTL_GROUPS } from './control-actions';
 import { ControlService, FlightRef, RhEntry } from './control.service';
 
@@ -14,7 +15,7 @@ import { ControlService, FlightRef, RhEntry } from './control.service';
 @Component({
   selector: 'app-control-rh',
   standalone: true,
-  imports: [NgIf, NgFor, ReactiveFormsModule, TranslatePipe, IconComponent, AirportFieldComponent, DateFieldComponent],
+  imports: [NgIf, NgFor, ReactiveFormsModule, SelectFieldComponent, TranslatePipe, IconComponent, AirportFieldComponent, DateFieldComponent],
   template: `
 <div class="flex flex-col gap-4">
   <form class="card flex flex-col gap-4 !p-4 sm:!p-5" [formGroup]="form" (ngSubmit)="run()">
@@ -26,14 +27,13 @@ import { ControlService, FlightRef, RhEntry } from './control.service';
     </div>
     <div class="opt" [class.is-on]="form.value.byRoute">
       <label class="chk"><input type="checkbox" formControlName="byRoute" /><span class="box"></span><span class="font-bold">{{ 'rc.routeOpt' | t }}</span></label>
-      <div class="grid gap-3 sm:grid-cols-2 items-start mt-3" *ngIf="form.value.byRoute">
+      <div class="grid gap-3 sm:grid-cols-2 items-start" *ngIf="form.value.byRoute">
         <app-airport-field formControlName="origin" inputId="rh-o" [label]="'seg.origin' | t" />
         <app-airport-field formControlName="destination" inputId="rh-d" [label]="'seg.destination' | t" />
       </div>
     </div>
     <div class="field sm:max-w-sm"><label for="rh-act">{{ 'rc.rh.action' | t }}</label>
-      <div class="input"><select id="rh-act" formControlName="action"><option value="">{{ 'rc.rh.anyAction' | t }}</option>
-        <optgroup *ngFor="let g of groups" [label]="lang === 'fa' ? g.fa : g.en"><option *ngFor="let a of g.actions" [value]="a.id">{{ lang === 'fa' ? a.fa : a.en }}</option></optgroup></select></div></div>
+      <app-select inputId="rh-act" formControlName="action" [title]="'rc.rh.action' | t" [searchable]="true" [options]="actionOptions()" /></div>
     <footer class="flex justify-end"><button class="btn btn--primary px-8" type="submit" [disabled]="loading || !valid()">{{ (loading ? 'rc.searching' : 'rc.apply0') | t }}</button></footer>
   </form>
 
@@ -55,7 +55,7 @@ import { ControlService, FlightRef, RhEntry } from './control.service';
 </div>`,
   styles: [`
     :host{display:block}
-    .opt{border:1.5px dashed var(--edge-strong);border-radius:var(--r-lg);padding:12px 14px} .opt.is-on{background:var(--brand-50)}
+    .opt{display:flex;flex-direction:column;align-items:stretch;gap:12px;border:1.5px dashed var(--edge-strong);border-radius:var(--r-lg);padding:12px 14px} .opt.is-on{background:var(--brand-50)}
     .tl{list-style:none;margin:0;padding:0 0 0 0;display:flex;flex-direction:column;gap:10px;position:relative}
     .tl__day{font-weight:800;color:var(--brand-ink);padding:6px 4px 0}
     .tl__it{position:relative;padding-inline-start:26px}
@@ -67,6 +67,10 @@ import { ControlService, FlightRef, RhEntry } from './control.service';
 })
 export class ControlRhComponent {
   readonly groups = CTL_GROUPS;
+  actionOptions(): SelectOption[] {
+    const fa = this.lang === 'fa';
+    return [{ value: '', label: this.i18n.t('rc.rh.anyAction') }, ...this.groups.flatMap((g) => g.actions.map((a) => ({ value: a.id, label: fa ? a.fa : a.en, sub: fa ? g.fa : g.en })))];
+  }
   form = this.fb.group({ flightNo: [''], date: [C.toISO(C.today()) as string | null], byRoute: [false], origin: [null as string | null], destination: [null as string | null], action: [''] });
   rows: RhEntry[] | null = null; loading = false;
   constructor(private fb: FormBuilder, private svc: ControlService, private i18n: I18nService) {}

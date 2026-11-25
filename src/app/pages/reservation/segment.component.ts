@@ -37,9 +37,9 @@ import { FlightCardComponent, PickEvent } from './flight-card.component';
   <p *ngIf="leg === 2" class="leg" role="status"><app-icon name="plane" [size]="16" class="rtl:-scale-x-100" /> {{ 'seg.retLeg' | t: { r: form.value.origin + ' → ' + form.value.destination } }}</p>
 
   <div class="flex flex-col gap-3">
-    <div class="relative grid gap-2 sm:gap-3 sm:grid-cols-[1fr_auto_1fr] items-end">
+    <div class="relative grid gap-2 sm:gap-3 sm:grid-cols-[1fr_auto_1fr] items-start">
       <app-airport-field #origin formControlName="origin" inputId="seg-origin" [label]="'seg.origin' | t" [required]="true" (picked)="goTo(dest)" />
-      <button type="button" class="btn btn--ghost !px-0 !min-h-0 w-9 h-9 absolute end-3 top-1/2 -translate-y-1/2 z-10 rounded-full rotate-90 !bg-surface shadow-card sm:static sm:translate-y-0 sm:rotate-0 sm:w-11 sm:h-11 sm:!min-h-[44px] sm:rounded-full sm:shadow-none sm:justify-self-center sm:mb-[1px]" (click)="swap()" [attr.aria-label]="'seg.swap' | t"><app-icon name="swap" /></button>
+      <button type="button" class="btn btn--ghost !px-0 !min-h-0 w-9 h-9 absolute end-3 top-1/2 -translate-y-1/2 z-10 rounded-full rotate-90 !bg-surface shadow-card sm:static sm:translate-y-0 sm:mt-[26px] sm:rotate-0 sm:w-11 sm:h-11 sm:!min-h-[44px] sm:rounded-full sm:shadow-none sm:justify-self-center sm:mb-[1px]" (click)="swap()" [attr.aria-label]="'seg.swap' | t"><app-icon name="swap" /></button>
       <app-airport-field #dest formControlName="destination" inputId="seg-dest" [label]="'seg.destination' | t" [required]="true" (picked)="goTo(date)" />
     </div>
 

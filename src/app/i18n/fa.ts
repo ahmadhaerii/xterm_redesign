@@ -229,4 +229,5 @@ export const FA: Record<I18nKey, string> = {
   'rc.e.h.parent': 'کلاس پدر',
   'date.pickMonth': 'انتخاب ماه',
   'date.pickYear': 'انتخاب سال',
+  'rc.ml.useFilter': 'استفاده از این فیلتر',
 };

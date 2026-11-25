@@ -6,6 +6,7 @@ import { I18nService } from '../../i18n/i18n.service';
 import { IconComponent } from '../../shared/icon.component';
 import { AirportFieldComponent } from '../../shared/airport-field.component';
 import { DateFieldComponent } from '../../shared/date-field.component';
+import { SelectFieldComponent, SelectOption } from '../../shared/select-field.component';
 import { SheetComponent } from '../../shared/sheet.component';
 import { MobileService } from '../../shared/mobile.service';
 import * as C from '../../shared/calendar';
@@ -24,7 +25,7 @@ interface EditOpt { id: string; cmd: string; en: string; fa: string; tone: strin
 @Component({
   selector: 'app-control-sc',
   standalone: true,
-  imports: [NgIf, NgFor, NgClass, NgTemplateOutlet, FormsModule, ReactiveFormsModule, TranslatePipe, IconComponent, AirportFieldComponent, DateFieldComponent, SheetComponent],
+  imports: [NgIf, NgFor, NgClass, NgTemplateOutlet, FormsModule, ReactiveFormsModule, TranslatePipe, IconComponent, AirportFieldComponent, DateFieldComponent, SheetComponent, SelectFieldComponent],
   template: `
 <div class="flex flex-col gap-4">
 
@@ -252,9 +253,7 @@ interface EditOpt { id: string; cmd: string; en: string; fa: string; tone: strin
                    [value]="str(f.key)" (input)="setVal(f, $any($event.target).value)" /></div>
           <div class="input !h-auto" *ngIf="f.kind === 'textarea'">
             <textarea [id]="'f-' + f.key" rows="3" class="w-full bg-transparent outline-none py-2 resize-y" [attr.dir]="f.ltr ? 'ltr' : null" [value]="str(f.key)" (input)="setVal(f, $any($event.target).value)"></textarea></div>
-          <div class="input" *ngIf="f.kind === 'select'">
-            <select [id]="'f-' + f.key" [value]="str(f.key)" (change)="setVal(f, $any($event.target).value)"><option value="">—</option>
-              <option *ngFor="let o of f.options" [value]="o.value">{{ lang === 'fa' ? o.fa : o.en }}</option></select></div>
+          <app-select *ngIf="f.kind === 'select'" [inputId]="'f-' + f.key" [title]="label(f)" [options]="fieldOptions(f)" [value]="str(f.key)" (valueChange)="setVal(f, $event)" />
         </div>
 
         <div class="field" *ngIf="f.kind === 'date'">
@@ -594,6 +593,7 @@ export class ControlScComponent implements OnDestroy {
   }
   back(): void { this.act = null; this.armed = false; }
   onPanelEsc(ev: Event): void { if (this.act) { ev.stopPropagation(); this.back(); } }
+  fieldOptions(f: CtlField): SelectOption[] { return [{ value: '', label: '—' }, ...(f.options ?? []).map((o) => ({ value: o.value, label: this.lang === 'fa' ? o.fa : o.en }))]; }
   str(k: string): string { const v = this.vals[k]; return typeof v === 'string' ? v : ''; }
   setVal(f: CtlField, v: Val): void { this.vals[f.key] = typeof v === 'string' && f.upper ? v.toUpperCase() : v; this.armed = false; }
   valid(): boolean { return !!this.act && this.act.fields.every((f) => !f.req || (f.kind === 'check' ? true : !!this.str(f.key).trim())); }

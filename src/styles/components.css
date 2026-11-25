@@ -229,3 +229,14 @@ html[data-theme="dark"] .login-art::before{background-image:url(../assets/img/he
 
 /* a card that currently shows a popover (calendar, airport list, edit popover) must paint above the cards that follow it */
 .card:has([role=dialog]:not(dialog)),.card:has([role=listbox]),.fl:has(.pop){position:relative;z-index:30}
+
+/* never let a form control or grid/flex child push its row wider than the screen */
+.grid>*,.flex>.field,.opt>*,.card>*{min-width:0}
+app-date-field,app-airport-field,app-select{display:block;min-width:0;max-width:100%}
+.input{max-width:100%}
+.input input,.input select,.input textarea{max-width:100%}
+
+.field app-select .sel:not(.sel--pill){width:100%}
+
+/* disabled control (optional filter switched off) */
+.input:has(input:disabled),.input:has(select:disabled){opacity:.55;background:var(--surface-2)}

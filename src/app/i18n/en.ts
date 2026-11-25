@@ -227,5 +227,6 @@ export const EN = {
   'rc.e.h.parent': 'Parent class',
   'date.pickMonth': 'Choose month',
   'date.pickYear': 'Choose year',
+  'rc.ml.useFilter': 'Use this filter',
 } as const;
 export type I18nKey = keyof typeof EN;
