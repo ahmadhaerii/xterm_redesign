@@ -240,3 +240,7 @@ app-date-field,app-airport-field,app-select{display:block;min-width:0;max-width:
 
 /* disabled control (optional filter switched off) */
 .input:has(input:disabled),.input:has(select:disabled){opacity:.55;background:var(--surface-2)}
+
+/* textarea inside .input: only the outer box shows the border / focus ring (no second box inside) */
+.input textarea{flex:1;min-width:0;border:0;background:transparent;outline:0;box-shadow:none;color:inherit;font:inherit;resize:vertical;border-radius:0}
+.input textarea:focus,.input textarea:focus-visible{outline:0;box-shadow:none;border:0}
